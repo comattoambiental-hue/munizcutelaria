@@ -36,10 +36,9 @@ const catalog = [...document.querySelectorAll('#colecao .board-card')].map(card 
     alt: photo.alt,
     title: card.querySelector('h3').textContent.replace(/\s*[—–-]\s*/g, ' ').replace(/\s+/g, ' ').trim(),
     description: card.querySelector('.board-info p').textContent,
-    href: card.querySelector('.board-info .text-link').href,
+    href: card.querySelector('.purchase-link').href,
     ready,
-    label: ready ? 'À PRONTA ENTREGA' : order ? 'SOB ENCOMENDA' : 'TÁBUAS E KITS',
-    action: ready ? 'Consultar esta peça' : order ? 'Consultar esta seleção' : 'Consultar este modelo'
+    label: ready ? 'À PRONTA ENTREGA' : order ? 'SOB ENCOMENDA' : 'TÁBUAS E KITS'
   };
 });
 const pick = createPriorityPicker(catalog.filter(item => item.ready), catalog.filter(item => !item.ready));
@@ -82,7 +81,7 @@ function render(item, announce) {
   photoLink.removeAttribute('target');
   photoLink.removeAttribute('rel');
   photoLink.setAttribute('aria-label', `Ampliar foto: ${item.title}`);
-  action.textContent = `${item.action} ↗`;
+  action.textContent = 'Quero comprar';
   banner.setAttribute('aria-label', `${item.label}: ${item.title}`);
   if (announce) status.textContent = `${item.label}: ${item.title}`;
 }
@@ -113,12 +112,7 @@ function updatePause() {
 photoLink.addEventListener('click', event => {
   event.preventDefault();
   clearInterval(timer);
-  enlargedImage.src = image.src;
-  enlargedImage.alt = image.alt;
-  caption.textContent = image.alt;
-  previousOverflow = document.body.style.overflow;
-  document.body.style.overflow = 'hidden';
-  viewer.showModal();
+  openProductPhoto(image.src, image.alt, action);
 });
 carousel.querySelector('.carousel-prev').addEventListener('click', () => {
   if (historyIndex > 0) { historyIndex--; render(history[historyIndex], true); }
