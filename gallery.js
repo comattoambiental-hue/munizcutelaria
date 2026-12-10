@@ -39,3 +39,18 @@ viewer.addEventListener('close', () => {
   document.body.style.overflow = previousOverflow;
   enlargedImage.removeAttribute('src');
 });
+
+function revealSection() {
+  const destination = document.getElementById(location.hash.slice(1));
+  if (!destination) return;
+  let disclosure = destination.closest('details');
+  if (!disclosure) return;
+  while (disclosure) {
+    disclosure.open = true;
+    disclosure = disclosure.parentElement.closest('details');
+  }
+  destination.scrollIntoView();
+}
+
+window.addEventListener('hashchange', revealSection);
+revealSection();
